@@ -142,10 +142,19 @@
 
             Log.Error(
       exceptionFeature.Error,
-      "Unhandled exception. ReferenceId: {ReferenceId}, User: {User}, Path: {Path}",
+    """
+    Unhandled exception.
+    ReferenceId: {ReferenceId}
+    User: {User}
+    Method: {Method}
+    Path: {Path}
+    IP: {IP}
+    """,
       RequestId,
-      HttpContext?.User?.Identity?.Name,
-      exceptionFeature.Path);
+      HttpContext?.User?.Identity?.Name ?? "Anonymous",
+      HttpContext?.Request?.Method,
+      HttpContext?.Request?.Path,
+      HttpContext?.Connection?.RemoteIpAddress?.ToString());
 
             if (IsDevelopment)
             {
